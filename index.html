@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang='de'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'>
+<meta name='theme-color' content='#050510'>
+<title>MENÜ · Jahresrückblick 2026</title>
+<link rel='stylesheet' href='style.css'>
+</head>
+<body>
+<div class='crt'></div>
+<audio id='menu-music' src='menu-music.mp3' loop preload='auto'></audio>
+<button id='btn-mute' class='btn tiny mute'>SOUND: AN</button>
+<main id='app'>
+
+  <!-- SPLASH / STARTBILD -->
+  <section id='screen-splash' class='screen active splash'>
+    <img src='splash.png' alt='Flaschendreh 2026 – Küchentisch Edition'>
+  </section>
+
+  <!-- MENÜ / SETUP -->
+  <section id='screen-setup' class='screen'>
+    <h1 class='logo'>MENÜ</h1>
+    <p class='subtitle'>★ JAHRESRÜCKBLICK 2026 ★</p>
+    <p class='insert blink'>— INSERT COIN —</p>
+    <div class='panel'>
+      <p class='label'>WIE VIELE SPIELER*INNEN?</p>
+      <div class='stepper'>
+        <button id='btn-minus' class='btn small'>−</button>
+        <span id='player-count'>4</span>
+        <button id='btn-plus' class='btn small'>+</button>
+      </div>
+      <div id='name-inputs'></div>
+      <button id='btn-start' class='btn big yellow'>▶ START</button>
+    </div>
+    <p class='hint'>2–8 SPIELER*INNEN · TABLET & HANDY · OFFLINE</p>
+    <p class='credits'>ERSTELLT MIT MISTRAL 4.0 & CLAUDE SONNET 5.6<br>TITELBILD & MUSIK</p>
+  </section>
+
+  <!-- GAME -->
+  <section id='screen-game' class='screen'>
+    <header class='topbar'>
+      <span id='round-info'>RUNDE 1</span>
+      <span id='history'></span>
+      <button id='btn-reset' class='btn tiny'>NEU</button>
+    </header>
+    <div id='wheel-wrap'>
+      <svg id='wheel' viewBox='0 0 400 400'></svg>
+      <div class='pointer'></div>
+    </div>
+    <div id='side-controls'>
+      <button id='btn-spin' class='btn big magenta'>⟳ DREHEN!</button>
+    </div>
+  </section>
+
+  <!-- CARD -->
+  <section id='screen-card' class='screen'>
+    <div class='card-head'>
+      <p class='label'>WER IST DRAN?</p>
+      <h2 id='card-player'></h2>
+    </div>
+    <div id='choice'>
+      <p class='label'>WÄHLE EINE KARTE:</p>
+      <div class='hand'>
+        <div class='ghost g3'></div>
+        <div class='ghost g2'></div>
+        <div class='ghost g1'></div>
+        <button id='btn-aktion' class='choice-card aktion'>
+          <svg class='cc-ico' viewBox='0 0 64 64' aria-hidden='true'>
+            <g fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'>
+              <circle cx='32' cy='50' r='6'/>
+              <path d='M32 44 L32 28 M32 28 L22 8 M32 28 L42 8'/>
+              <path d='M32 40 L23 47 L18 56 M32 40 L41 47 L46 56'/>
+            </g>
+          </svg>
+          <span class='cc-name'>AKTION</span>
+        </button>
+        <button id='btn-reflexion' class='choice-card reflexion'>
+          <svg class='cc-ico' viewBox='0 0 64 64' aria-hidden='true'>
+            <g fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'>
+              <path d='M32 54 C24 54 18 50 18 43 C12 41 10 35 13 30 C11 25 14 20 19 19 C20 13 26 10 32 12 C38 10 44 13 45 19 C50 20 53 25 51 30 C54 35 52 41 46 43 C46 50 40 54 32 54 Z'/>
+              <path d='M32 12 L32 54 M24 20 C26 24 26 28 24 32 M40 20 C38 24 38 28 40 32 M22 38 C25 40 27 42 28 45 M42 38 C39 40 37 42 36 45'/>
+            </g>
+          </svg>
+          <span class='cc-name'>REFLEXION</span>
+        </button>
+      </div>
+    </div>
+    <div id='card' class='hidden'>
+      <p id='card-type'></p>
+      <p id='card-text'></p>
+      <button id='btn-done' class='btn big yellow'>✔ FERTIG</button>
+    </div>
+  </section>
+
+</main>
+<script src='data.js'></script>
+<script src='app.js'></script>
+</body>
+</html>
